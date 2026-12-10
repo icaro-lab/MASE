@@ -1,0 +1,58 @@
+# Added by OPS-374: weekly version updates, minor and patch bumps grouped in one PR.
+version: 2
+updates:
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    groups:
+      minor-and-patch:
+        update-types:
+          - "minor"
+          - "patch"
+  - package-ecosystem: "docker"
+    directories:
+      - "/environments/_template/backend"
+      - "/environments/hello-world/backend"
+      - "/environments/hello-world/frontend"
+      - "/environments/moltbook/backend"
+      - "/environments/moltbook/frontend"
+      - "/services/admin/backend"
+      - "/services/admin/frontend"
+      - "/services/agent-launcher"
+      - "/services/controller"
+      - "/services/orchestrator"
+    schedule:
+      interval: "weekly"
+    groups:
+      minor-and-patch:
+        update-types:
+          - "minor"
+          - "patch"
+  - package-ecosystem: "pip"
+    directories:
+      - "/environments/_template/backend"
+      - "/environments/hello-world/backend"
+      - "/environments/moltbook/backend"
+      - "/services/admin/backend"
+      - "/services/agent-launcher"
+      - "/services/controller"
+      - "/services/orchestrator"
+    schedule:
+      interval: "weekly"
+    groups:
+      minor-and-patch:
+        update-types:
+          - "minor"
+          - "patch"
+  - package-ecosystem: "npm"
+    directories:
+      - "/environments/moltbook/frontend"
+      - "/services/admin/frontend"
+    schedule:
+      interval: "weekly"
+    groups:
+      minor-and-patch:
+        update-types:
+          - "minor"
+          - "patch"
